@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول | ZAEM HOST</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: #0a0c10;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .bg {
+            position: fixed; inset: 0;
+            background: radial-gradient(ellipse at 30% 40%, rgba(255,215,0,0.1), transparent 70%);
+            z-index: -1;
+        }
+        .login-card {
+            background: rgba(15, 25, 45, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid #FFD700;
+            border-radius: 30px;
+            padding: 40px;
+            width: 420px;
+            max-width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+        }
+        .logo-sub {
+            font-size: 12px;
+            color: #8899aa;
+            margin-bottom: 30px;
+        }
+        input {
+            width: 100%;
+            padding: 14px 20px;
+            margin-bottom: 15px;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,215,0,0.3);
+            border-radius: 50px;
+            color: white;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #FFD700;
+            box-shadow: 0 0 10px rgba(255,215,0,0.2);
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255,215,0,0.3);
+        }
+        .switch {
+            color: #FFD700;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .switch:hover {
+            text-decoration: underline;
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 11px;
+            color: #556677;
+        }
+        .footer a {
+            color: #FFD700;
+            text-decoration: none;
+        }
+        .message {
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            display: none;
+        }
+        .message.error {
+            background: rgba(255,68,68,0.15);
+            border: 1px solid #ff4444;
+            color: #ff8888;
+        }
+        .message.success {
+            background: rgba(0,255,136,0.1);
+            border: 1px solid #00ff88;
+            color: #88ff88;
+        }
+    </style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="login-card">
+    <div class="logo"><i class="fas fa-crown"></i> ZAEM HOST</div>
+    <div class="logo-sub">استضافة احترافية | تشغيل 24/7</div>
+    
+    <div id="message" class="message"></div>
+    
+    <div id="loginForm">
+        <input type="text" id="loginUsername" placeholder="👤 اسم المستخدم">
+        <input type="password" id="loginPassword" placeholder="🔒 كلمة المرور">
+        <button onclick="doLogin()"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</button>
+        <span class="switch" onclick="showRegister()">➕ ليس لديك حساب؟ إنشاء حساب</span>
+    </div>
+    
+    <div id="registerForm" style="display:none;">
+        <input type="text" id="regUsername" placeholder="👤 اسم المستخدم (3 أحرف)">
+        <input type="password" id="regPassword" placeholder="🔒 كلمة المرور (4 أحرف)">
+        <button onclick="doRegister()"><i class="fas fa-user-plus"></i> إنشاء حساب</button>
+        <span class="switch" onclick="showLogin()">🔙 لدي حساب بالفعل</span>
+    </div>
+    
+    <div class="footer">
+        <p>© 2026 ZAEM HOST | <a href="https://t.me/zaem_live0" target="_blank">@zaem_live0</a> | <a href="https://t.me/d_svx" target="_blank">@d_svx</a></p>
+    </div>
+</div>
+
+<script>
+    function showMessage(msg, type) {
+        const el = document.getElementById('message');
+        el.textContent = msg;
+        el.className = `message ${type}`;
+        el.style.display = 'block';
+        setTimeout(() => el.style.display = 'none', 4000);
+    }
+    
+    function showRegister() {
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('registerForm').style.display = 'block';
+    }
+    
+    function showLogin() {
+        document.getElementById('registerForm').style.display = 'none';
+        document.getElementById('loginForm').style.display = 'block';
+    }
+    
+    async function doLogin() {
+        const username = document.getElementById('loginUsername').value.trim();
+        const password = document.getElementById('loginPassword').value;
+        
+        if (!username || !password) {
+            showMessage('⚠️ الرجاء إدخال جميع البيانات', 'error');
+            return;
+        }
+        
+        const res = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        
+        if (data.success) {
+            showMessage('✅ تم تسجيل الدخول بنجاح', 'success');
+            setTimeout(() => {
+                window.location.href = data.redirect || '/dashboard';
+            }, 1000);
+        } else {
+            showMessage('❌ ' + data.message, 'error');
+        }
+    }
+    
+    async function doRegister() {
+        const username = document.getElementById('regUsername').value.trim();
+        const password = document.getElementById('regPassword').value;
+        
+        if (!username || !password) {
+            showMessage('⚠️ الرجاء إدخال جميع البيانات', 'error');
+            return;
+        }
+        if (username.length < 3) {
+            showMessage('⚠️ اسم المستخدم 3 أحرف على الأقل', 'error');
+            return;
+        }
+        if (password.length < 4) {
+            showMessage('⚠️ كلمة المرور 4 أحرف على الأقل', 'error');
+            return;
+        }
+        
+        const res = await fetch('/api/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        
+        if (data.success) {
+            showMessage('✅ ' + data.message + ' يمكنك الآن تسجيل الدخول', 'success');
+            setTimeout(() => showLogin(), 1500);
+        } else {
+            showMessage('❌ ' + data.message, 'error');
+        }
+    }
+</script>
+</body>
+</html>
